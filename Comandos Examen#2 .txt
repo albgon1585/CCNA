@@ -1,0 +1,107 @@
+Comandos Examen#2 
+
+HQ-MLS-01
+router ospf 1
+
+no passive-interface Vlan20
+no passive-interface Vlan22
+no passive-interface Vlan24
+no passive-interface Vlan26
+no passive-interface Vlan28
+no passive-interface Vlan30
+no passive-interface Vlan32
+
+HQ-MLS-02
+router ospf 1
+
+no passive-interface Vlan20
+no passive-interface Vlan22
+no passive-interface Vlan24
+no passive-interface Vlan26
+no passive-interface Vlan28
+no passive-interface Vlan30
+no passive-interface Vlan32
+
+
+**BR-MLS-01**
+router ospf 1
+
+no network 10.1.0.8 0.0.0.3 area 0
+network 10.1.0.4 0.0.0.3 area 0
+
+no passive-interface Vlan20
+no passive-interface Vlan22
+no passive-interface Vlan24
+no passive-interface Vlan26
+no passive-interface Vlan28
+no passive-interface Vlan30
+no passive-interface Vlan32
+
+
+
+*BR-MLS-02*
+router ospf 1
+no network 10.1.0.4 0.0.0.3 area 0
+network 10.1.0.8 0.0.0.3 area 0
+no passive-interface Vlan20
+no passive-interface Vlan22
+no passive-interface Vlan24
+no passive-interface Vlan26
+no passive-interface Vlan28
+no passive-interface Vlan30
+no passive-interface Vlan32
+
+
+
+**BR-RT-02**
+router ospf 1
+network 10.1.0.8 0.0.0.3 area 0
+
+
+
+*BR-RT-01*
+interface tunnel 0
+no ip address 10.50.1.5 255.255.255.252
+ip address 10.50.1.2 255.255.255.252
+
+ip route 172.16.0.0 255.255.0.0 10.50.1.1
+
+
+*HQ-RT-02*
+ip access-list extended NAT
+10 deny ip 172.16.0.0 0.0.255.255 10.50.1.0 0.0.0.3
+20 permit ip 172.16.0.0 0.0.255.255 any
+
+
+*BR-RT-01*
+Standard IP access list 1
+10 permit 172.17.30.48 0.0.0.15
+
+*HQ-RT-02* missing ACLs
+
+access-list 1 permit 172.16.30.48 0.0.0.15
+
+int fa1/0
+ip access-group 1 out
+
+*********************************
+www.srg.com
+do sh access-list
+
+Línea de Consola  $rg4dm1n
+Líneas virtuales admin $rg4dm1n
+Enable (si es Router)  Rt4dm1n
+Enable (si es Switch)  $w4dm1n
+
+
+*HQ-RT-02*
+interface tunnel 0
+ip address 10.50.1.1 255.255.255.252
+tunnel source fa1/0 
+tunnel destination 190.113.114.2
+
+*BR-RT-01*
+interface tunnel 0
+ip address 10.50.1.2 255.255.255.252
+tunnel source fa1/0 
+tunnel destination 190.113.113.2
